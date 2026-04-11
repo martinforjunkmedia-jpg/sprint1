@@ -1,4 +1,4 @@
-<h2>Sign up</h2>
+<h2>Registrarse como <%= resource_name.to_s.humanize %></h2>
 
 <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
   <%= render "devise/shared/error_messages", resource: resource %>
@@ -24,6 +24,8 @@
   <div class="actions">
     <%= f.submit "Sign up" %>
   </div>
+  <br>
+  <%= link_to "Volver a Inicio", root_path, class: "btn", data: { turbo_frame: "_top" } %>
 <% end %>
 
 <%= render "devise/shared/links" %>
