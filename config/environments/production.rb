@@ -88,6 +88,9 @@ Rails.application.configure do
   # Skip DNS rebinding protection for the default health check endpoint.
   # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
 
-  config.hosts << ".render.com"
-  config.hosts << "https://sprint1-lryc.onrender.com"
+  # Esto permite cualquier subdominio de onrender.com
+  config.hosts << ".onrender.com"
+  
+  # Y por seguridad extra, el dominio exacto que te dio Render
+  config.hosts << "sprint1-1.onrender.com"
 end
