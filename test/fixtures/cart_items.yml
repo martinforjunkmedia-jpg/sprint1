@@ -1,11 +1,5 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
-one:
-  user: one
-  product: one
-  quantity: 1
-
-two:
-  user: two
-  product: two
+# test/fixtures/cart_items.yml
+item_uno:
+  user: usuario_principal  # <--- Este nombre debe ser IGUAL al de arriba
+  product: producto_uno    # <--- Este debe existir en products.yml
   quantity: 1
