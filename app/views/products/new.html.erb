@@ -1,0 +1,11 @@
+<% content_for :title, "Nuevo producto" %>
+
+<h1>Nuevo producto</h1>
+
+<%= render "form", product: @product %>
+
+<br>
+
+<div>
+  <%= link_to "Volver a productos", products_path %>
+</div>

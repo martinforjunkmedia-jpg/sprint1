@@ -1,0 +1,74 @@
+<h1>Bienvenido</h1>
+
+<div class="auth-section">
+  
+  <% if admin_signed_in? %>
+    <h2>Panel de Administración</h2>
+    <p>Has iniciado sesión como: <strong><%= current_admin.email %></strong> (ADMIN)</p>
+    
+    <div style="background: #f4f4f4; padding: 20px; border-radius: 8px; margin: 20px 0;">
+      <h3>Gestión de Productos</h3>
+      <%= link_to 'Crear nuevo producto', new_product_path, class: 'btn-admin' %>
+      <%= link_to 'Ver todos los productos', products_path, class: 'btn-admin' %>
+    </div>
+    
+    <%= link_to 'Cerrar sesión de Admin', destroy_admin_session_path, data: { turbo_method: :delete } %>
+  
+  <% elsif user_signed_in? %>
+    <h2>Área de Usuario</h2>
+    <p>Has iniciado sesión como: <strong><%= current_user.email %></strong></p>
+    
+    <div style="background: #eef9ff; padding: 15px; border-radius: 8px; border: 1px solid #bde0fe;">
+      <h3>Tu Carrito</h3>
+      <% if current_user.cart_items.any? %>
+        <ul style="list-style: none; padding-left: 0;">
+          <% current_user.cart_items.each do |item| %>
+            <li style="margin-bottom: 10px; border-bottom: 1px solid #ddd; padding-bottom: 5px;">
+              <strong><%= item.product.name %></strong><br>
+              Unidades: <%= item.quantity %> | 
+              Subtotal: <%= number_to_currency(item.product.price * item.quantity) %>
+            </li>
+          <% end %>
+        </ul>
+        <p style="font-size: 1.2rem;"><strong>Total a pagar: <%= number_to_currency(current_user.cart_items.sum { |i| i.product.price * i.quantity }) %></strong></p>
+      <% else %>
+        <p>Tu carrito está vacío. ¡Empieza a comprar!</p>
+      <% end %>
+    </div>
+    
+    <br>
+    <%= link_to 'Ver productos', products_path %> 
+    <br>
+    <%= link_to 'Cerrar sesión', destroy_user_session_path, data: { turbo_method: :delete } %>
+
+  <% else %>
+    <h3>Acceso de Usuario</h3>
+    <%= link_to 'Iniciar sesión', new_user_session_path %>
+    <br>
+    <%= link_to 'Registrarse', new_user_registration_path %>
+    <hr>
+    <%= link_to 'Acceso de Administrador', new_admin_session_path %>
+  <% end %>
+</div>
+
+<hr>
+
+<h2>Productos disponibles</h2>
+<div id="products-list">
+  <% if @products.any? %>
+    <% @products.each do |product| %>
+      <div class="product-card">
+        <h3><%= product.name %></h3>
+        <p><%= number_to_currency(product.price) %></p>
+        <%= link_to 'Ver detalles', product_path(product) %>
+      </div>
+    <% end %>
+  <% else %>
+    <p>No hay productos disponibles en este momento. 
+       <% if admin_signed_in? %> 
+         <%= link_to "Crea el primero aquí", new_product_path %>
+       <% end %>
+    </p>
+  <% end %>
+  
+</div>

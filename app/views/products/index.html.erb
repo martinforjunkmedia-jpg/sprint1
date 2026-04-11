@@ -1,0 +1,14 @@
+<% content_for :title, "Productos" %>
+
+<h1>Productos</h1>
+
+<div id="products">
+  <% @products.each do |product| %>
+    <%= render product %>
+    <p>
+      <%= link_to "Mostrar este producto", product %>
+    </p>
+    
+  <% end %>
+</div>
+<%= link_to "Volver atrás", root_path %>
