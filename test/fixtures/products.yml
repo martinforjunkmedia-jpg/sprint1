@@ -2,3 +2,4 @@
 producto_uno:
   name: "Laptop"
   price: 1000
+  admin: admin_one
