@@ -55,15 +55,15 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to product_path(@product)
   end
 
-    test "should destroy product" do
-    # PRIMERO elimina los cart_items asociados al producto
-    CartItem.where(product: @product).destroy_all
-    
-    # LUEGO elimina el producto
-    assert_difference('Product.count', -1) do
-      delete product_url(@product)
-    end
-    
-    assert_redirected_to products_url
+  test "should destroy product" do
+  # PRIMERO elimina los cart_items asociados al producto
+  CartItem.where(product: @product).destroy_all
+  
+  # LUEGO elimina el producto
+  assert_difference('Product.count', -1) do
+    delete product_url(@product)
   end
+  
+  assert_redirected_to products_url
+end
 end
