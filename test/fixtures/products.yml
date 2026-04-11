@@ -1,5 +1,9 @@
-# test/fixtures/products.yml
-producto_uno:
+one:
   name: "Laptop"
   price: 1000
-  admin: admin_one
+  admin: admin_one     # ← Debe coincidir con el nombre en admins.yml
+
+two:
+  name: "Smartphone"
+  price: 500
+  admin: admin_two

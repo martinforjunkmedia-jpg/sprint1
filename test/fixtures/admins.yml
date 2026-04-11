@@ -1,12 +1,5 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
 admin_one:
   email: admin_uno@example.com
-  # Devise necesita una contraseña encriptada para los tests si vas a loguearlos
   encrypted_password: <%= Devise::Encryptor.digest(Admin, 'password123') %>
 
 admin_two:
