@@ -89,13 +89,7 @@ test:
 production:
   <<: *default
   adapter: postgresql
-  encoding: unicode
-  # Render te da todo en una sola URL, no necesitas separar por usuario/password
   url: <%= ENV['DATABASE_URL'] %>
-  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-
-
-
 
 # production:
 #   primary: &primary_production
