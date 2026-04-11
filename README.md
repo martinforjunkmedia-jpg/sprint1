@@ -1,1 +1,1 @@
-Link de app en Render: (https://sprint1-1.onrender.com/)
+Link de app en Render: https://sprint1-1.onrender.com/
