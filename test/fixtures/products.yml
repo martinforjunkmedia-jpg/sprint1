@@ -1,15 +1,4 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
-one:
-  name: MyString
-  description: MyText
-  price: 9.99
-  image_url: MyString
-  admin: one
-
-two:
-  name: MyString
-  description: MyText
-  price: 9.99
-  image_url: MyString
-  admin: two
+# test/fixtures/products.yml
+producto_uno:
+  name: "Laptop"
+  price: 1000

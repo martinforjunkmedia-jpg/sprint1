@@ -24,8 +24,9 @@
     </div>
 
   <% else %>
+  <!-- login -->
     <h2>Iniciar sesión como <%= resource_name.to_s.humanize %></h2>
-    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { data: { turbo_frame: "_top" } }) do |f| %>
       <div class="field">
         <p><%= f.label :email %></p>
         <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
@@ -42,11 +43,11 @@
       <% end %>
       <div class="actions">
         <%= f.submit "Log in" %>
-        
       </div>
-      <br>
-      <%= link_to "Volver Atrás", root_path, class: "btn", data: { turbo_frame: "_top" } %>
+      
     <% end %>
     <%= render "devise/shared/links" %>
   <% end %>
 <% end %>
+<br>
+<%= link_to "Volver Atrás", root_path, class: "btn", data: { turbo_frame: "_top" } %>
